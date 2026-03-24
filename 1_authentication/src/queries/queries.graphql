@@ -1,4 +1,9 @@
 
 query getUser {
-    # TODO - Create user query
+    activeUser {
+        email
+        bio
+        avatar
+        name
+    }
 }

@@ -2,7 +2,7 @@ import { Button, Card, Container, rem, Stack, Text, Title } from '@mantine/core'
 import { useAuth } from '@contexts'
 import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
-import videoSource from '/boom.webm'
+//import videoSource from '/boom.webm'
 
 export const LoginPage = () => {
   const { token, login } = useAuth()
@@ -40,9 +40,7 @@ export const LoginPage = () => {
       <br />
       <Card shadow='sm' padding='lg' radius='md' withBorder>
         <Card.Section>
-          <video controls width='100%' autoPlay>
-            <source src={videoSource} type='video/webm' />
-          </video>
+          
         </Card.Section>
 
         <Text my='md'>

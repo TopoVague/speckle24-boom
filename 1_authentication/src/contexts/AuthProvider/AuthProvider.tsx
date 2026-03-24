@@ -31,35 +31,45 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const challenge = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15)
 
     // TODO - Save challenge in localStorage
-
+    localStorage.setItem(CHALLENGE, challenge)
     // TODO - Redirect user to auth page (Speckle server url + 'authn/verify/' + Speckle App Id + / challenge )
-
+    window.location =
+    `${import.meta.env.VITE_SPECKLE_SERVER_URL}/authn/verify/${import.meta.env.VITE_SPECKLE_APP_ID}/${challenge}` as unknown as Location
   }
 
   // Create a logOut function that removes the token and refreshToken from localStorage
   const logOut = () => {
     // TODO - Clear Cookies and localStorage
+    deleteCookie(TOKEN)
+    deleteCookie(REFRESH_TOKEN)
+    setToken(undefined)
+    setRefreshToken(undefined)
   }
 
   // Create an exchangeAccessCode function that exchanges the provided access code with a token/refreshToken pair, and saves them to local storage.
   const exchangeAccessCode = async (accessCode: string) => {
     // TODO - Exchange challenge for token
-      const res = await fetch('Speckle server url + /auth/token/', {
+      const res = await fetch('$import.meta.env.VITE_SPECKLE_APP_ID}/auth/token/', {
           method: 'POST',
           headers: {
               'Content-Type': 'application/json',
           },
           body: JSON.stringify({
               accessCode: accessCode,
-              appId: // Speckle App Id
-              appSecret: // Speckle App Secret
-              challenge: // our challenge,
+              appId: import.meta.env.VITE_SPECKLE_APP_ID,
+              appSecret: import.meta.env.VITE_SPECKLE_APP_SECRET,
+              challenge:  localStorage.getItem(CHALLENGE),
           }),
       })
     const data = await res.json()
 
     if (data.token) {
       // TODO - If retrieving the token was successful, remove challenge and set the new token and refresh token in state and as cookie
+      localStorage.removeItem(CHALLENGE)
+      setCookie({ name: TOKEN, value: data.token })
+      setCookie({ name: REFRESH_TOKEN, value: data.refreshToken })
+      setToken(data.token)
+      setRefreshToken(data.refreshToken)
     }
   }
 

@@ -12,11 +12,14 @@ type UserProviderProps = {
 }
 
 export const UserProvider = ({ children }: UserProviderProps) => {
-  // TODO - Fetch user
+  const { loading, error, data } = useGetUserQuery()
 
   const user = useMemo(() => {
-    // TODO - Only set valid user
-  })
+    if (loading) return null
+    if (error) return null
+    if (!data || !data.activeUser) return null
+    return data.activeUser as User
+  }, [loading, error, data])
 
   return (
     <UserContext.Provider

@@ -6,7 +6,7 @@ export const Header = () => {
   return (
     <Group justify='space-between' pl='md'>
       <UnstyledButton component={Link} to={'/'}>
-        <Title order={1}>boom</Title>
+        <Title order={1}>IBC-Bill of Materials </Title>
       </UnstyledButton>
       <AvatarBubble />
     </Group>

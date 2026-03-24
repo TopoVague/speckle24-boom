@@ -54,6 +54,7 @@ export const ProjectTable = () => {
     )
   }
 
+  //check THIS FOR ACCESSING THE COLUMNS
   const columns = useMemo<MRT_ColumnDef<SpeckleObject>[]>(
     () => [
       {
@@ -72,8 +73,8 @@ export const ProjectTable = () => {
         enableEditing: false,
       },
       {
-        accessorKey: 'family',
-        header: 'Family',
+        accessorKey: 'Number_Code',
+        header: 'Number_Code',
         enableEditing: false,
       },
       {
@@ -119,6 +120,8 @@ export const ProjectTable = () => {
     const csv = generateCsv(csvConfig)(flattenRowData)
     download(csvConfig)(csv)
   }
+
+
 
   // @ts-expect-error issues with SpeckleObjects
   const tableData: SpeckleObject[] = useMemo(
